@@ -109,11 +109,13 @@ func TestCafeSearch(t *testing.T) {
 		}
 		respBodySlice := strings.Split(respBody, ",")
 		receivedCount = len(respBodySlice)
+
 		lowerSearsh := strings.ToLower(v.search)
 		for _, r := range respBodySlice {
 			lowerResp := strings.ToLower(r)
 			assert.Equal(t, true, strings.Contains(lowerResp, lowerSearsh))
 		}
+
 		assert.Equal(t, v.wantCount, receivedCount)
 		require.Equal(t, http.StatusOK, response.Code)
 	}
